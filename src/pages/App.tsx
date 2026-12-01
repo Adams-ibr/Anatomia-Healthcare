@@ -62,6 +62,7 @@ import AdminGallery from './AdminGallery'
 import AdminPartners from './AdminPartners'
 import AdminNewsletter from './AdminNewsletter'
 import AdminApplications from './AdminApplications'
+import { FaqsPage, PrivacyPage, TermsPage } from './SupportPages'
 
 function AuthLoader() {
   return <LoadingScreen />
@@ -117,7 +118,7 @@ function PublicOnly() {
 function PublicLayout() {
   const { pathname } = useLocation()
   return (
-    <div className={`flex min-h-screen flex-col${pathname === '/' ? ' public-home' : ''}`}>
+    <div className={`public-layout flex min-h-screen flex-col${pathname === '/' ? ' public-home' : ''}`}>
       <Navbar />
       <main className="flex-1"><Outlet /></main>
       <Footer />
@@ -345,6 +346,9 @@ export default function App() {
           <Route path="/articles" element={<Articles />} />
           <Route path="/articles/:slug" element={<ArticleDetail />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/faqs" element={<FaqsPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/verify-certificate" element={<VerifyCertificate />} />
           <Route path="/verify-certificate/:id" element={<VerifyCertificate />} />
           <Route path="/community" element={<Community />} />
