@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Student Navigation -->
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_student_dashboard"
+            android:checked="true"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_student_courses"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Courses" />
+        <item
+            android:id="@+id/nav_student_assignments"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Assignments" />
+        <item
+            android:id="@+id/nav_student_assessments"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Assessments" />
+        <item
+            android:id="@+id/nav_student_calendar"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Calendar" />
+        <item
+            android:id="@+id/nav_student_messages"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Messages" />
+        <item
+            android:id="@+id/nav_student_community"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Community" />
+        <item
+            android:id="@+id/nav_student_profile"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Profile" />
+        <item
+            android:id="@+id/nav_student_settings"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Settings" />
+    </group>
+
+    <!-- Instructor Navigation -->
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_instructor_dashboard"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_instructor_courses"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="My Courses" />
+        <item
+            android:id="@+id/nav_instructor_create_course"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Create Course" />
+        <item
+            android:id="@+id/nav_instructor_students"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Students" />
+        <item
+            android:id="@+id/nav_instructor_analytics"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Analytics" />
+        <item
+            android:id="@+id/nav_instructor_earnings"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Earnings" />
+        <item
+            android:id="@+id/nav_instructor_messages"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Messages" />
+    </group>
+
+    <!-- Admin Navigation -->
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_admin_dashboard"
+            android:checked="true"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_admin_users"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Users" />
+        <item
+            android:id="@+id/nav_admin_courses"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Courses" />
+        <item
+            android:id="@+id/nav_admin_categories"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Categories" />
+        <item
+            android:id="@+id/nav_admin_modules"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Modules" />
+        <item
+            android:id="@+id/nav_admin_lessons"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Lessons" />
+        <item
+            android:id="@+id/nav_admin_flashcards"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Flashcards" />
+        <item
+            android:id="@+id/nav_admin_question_bank"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Question Bank" />
+        <item
+            android:id="@+id/nav_admin_enrollments"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Enrollments" />
+        <item
+            android:id="@+id/nav_admin_certificates"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Certificates" />
+        <item
+            android:id="@+id/nav_admin_orders"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Orders" />
+        <item
+            android:id="@+id/nav_admin_payments"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Payments" />
+        <item
+            android:id="@+id/nav_admin_products"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Products" />
+        <item
+            android:id="@+id/nav_admin_coupons"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Coupons" />
+        <item
+            android:id="@+id/nav_admin_team"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Team" />
+        <item
+            android:id="@+id/nav_admin_departments"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Departments" />
+        <item
+            android:id="@+id/nav_admin_partners"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Partners" />
+        <item
+            android:id="@+id/nav_admin_careers"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Careers" />
+        <item
+            android:id="@+id/nav_admin_applications"
+            android:icon="@drawable/ic_launcher_foreground"
+            android:title="Applications" />
+    </group>
+
+</menu>

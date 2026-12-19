@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <androidx.preference.PreferenceCategory android:key="general_settings">
+
+            <PreferenceScreen
+                android:key="appearance"
+                android:title="Appearance"
+                android:summary="Theme and display settings" />
+
+            <PreferenceScreen
+                android:key="notifications"
+                android:title="Notifications"
+                android:summary="Notification preferences" />
+
+        </androidx.preference.PreferenceCategory>
+
+        <androidx.preference.PreferenceCategory android:key="account_settings">
+
+            <PreferenceScreen
+                android:key="password"
+                android:title="Change Password"
+                android:summary="Update your account password" />
+
+            <PreferenceScreen
+                android:key="logout"
+                android:title="Logout"
+                android:summary="Sign out of your account" />
+
+        </androidx.preference.PreferenceCategory>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="#E0E0E0" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Version 1.0.0"
+            android:textSize="12sp"
+            android:textColor="@color/muted" />
+    </LinearLayout>
+</ScrollView>

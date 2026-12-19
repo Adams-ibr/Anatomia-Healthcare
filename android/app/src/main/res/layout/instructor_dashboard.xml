@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_default" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/toolbar"
+        android:layout_margin="16dp"
+        android:text="Instructor Dashboard"
+        android:textSize="24sp"
+        android:textColor="@color/black"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/title_text"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btn_create_course"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Create Course"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btn_view_students"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Students"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btn_view_analytics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Analytics"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btn_view_earnings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Earnings" />
+    </LinearLayout>
+</RelativeLayout>

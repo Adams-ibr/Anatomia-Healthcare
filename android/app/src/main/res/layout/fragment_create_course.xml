@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create New Course"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <androidx.preference.PreferenceScreen android:key="course_details">
+
+            <PreferenceScreen
+                android:key="title"
+                android:title="Course Title"
+                android:summary="Enter course title" />
+
+            <PreferenceScreen
+                android:key="instructor"
+                android:title="Instructor Name"
+                android:summary="Name of the instructor" />
+
+            <PreferenceScreen
+                android:key="level"
+                android:title="Difficulty Level"
+                android:summary="Beginner, Intermediate, or Advanced" />
+
+            <PreferenceScreen
+                android:key="duration"
+                android:title="Duration (hours)"
+                android:summary="Total course duration in hours" />
+
+        </androidx.preference.PreferenceScreen>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Create Course"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="?attr/colorPrimary"
+            android:textColor="@color/white" />
+    </LinearLayout>
+</ScrollView>

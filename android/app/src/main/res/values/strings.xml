@@ -1,7 +1,45 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Anatomia</string>
     <string name="title_activity_main">Anatomia</string>
-    <string name="package_name">com.anatomia.app</string>
-    <string name="custom_url_scheme">com.anatomia.app</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_courses">Courses</string>
+    <string name="nav_assignments">Assignments</string>
+    <string name="nav_assessments">Assessments</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_instructor_dashboard">Dashboard</string>
+    <string name="nav_instructor_courses">My Courses</string>
+    <string name="nav_instructor_create_course">Create Course</string>
+    <string name="nav_instructor_students">Students</string>
+    <string name="nav_instructor_analytics">Analytics</string>
+    <string name="nav_instructor_earnings">Earnings</string>
+    <string name="nav_admin_dashboard">Dashboard</string>
+    <string name="nav_admin_users">Users</string>
+    <string name="nav_admin_courses">Courses</string>
+    <string name="nav_admin_categories">Categories</string>
+    <string name="nav_admin_modules">Modules</string>
+    <string name="nav_admin_lessons">Lessons</string>
+    <string name="nav_admin_flashcards">Flashcards</string>
+    <string name="nav_admin_question_bank">Question Bank</string>
+    <string name="nav_admin_enrollments">Enrollments</string>
+    <string name="nav_admin_certificates">Certificates</string>
+    <string name="nav_admin_orders">Orders</string>
+    <string name="nav_admin_payments">Payments</string>
+    <string name="nav_admin_products">Products</string>
+    <string name="nav_admin_coupons">Coupons</string>
+    <string name="nav_admin_team">Team</string>
+    <string name="nav_admin_departments">Departments</string>
+    <string name="nav_admin_partners">Partners</string>
+    <string name="nav_admin_careers">Careers</string>
+    <string name="nav_admin_applications">Applications</string>
+    <string name="action_login">Login</string>
+    <string name="action_register">Register</string>
+    <string name="action_logout">Logout</string>
+    <string name="search_hint">Search courses...</string>
+    <string name="no_items">No items found</string>
+    <string name="loading">Loading...</string>
 </resources>
