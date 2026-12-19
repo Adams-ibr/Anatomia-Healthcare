@@ -36,3 +36,4 @@ tsconfig.tsbuildinfo
 *.local
 supabase/.temp/
 .vercel
+android/local.properties
