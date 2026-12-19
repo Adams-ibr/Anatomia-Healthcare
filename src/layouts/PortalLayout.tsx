@@ -286,13 +286,13 @@ export function PortalLayout({ nav, role }: { nav: NavItem[]; role: string }) {
   }, 0)
 
   return (
-    <div className="min-h-screen bg-paper">
+    <div className="portal-shell min-h-screen bg-paper">
       <aside className="fixed inset-y-0 left-0 z-30 hidden h-screen w-60 border-r border-line bg-surface px-3 py-5 lg:block">
         <SidebarContent nav={nav} role={role} permissions={currentUser.permissions} platformAdmin={currentUser.role === 'admin'} />
       </aside>
 
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
           <button className="rounded p-2 text-ink lg:hidden" onClick={() => setMobileNav(true)} aria-label={t('nav.openNavigation')}>
             <PanelLeft className="h-5 w-5" />
           </button>

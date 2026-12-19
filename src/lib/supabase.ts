@@ -1618,6 +1618,7 @@ export const flashcardsApi = {
         image_url: flashcard.image_url ?? flashcard.imageUrl ?? null,
         options: flashcard.options ?? null,
         correct_answer: flashcard.correct_answer ?? flashcard.correctAnswer ?? null,
+        question_type: flashcard.question_type ?? flashcard.questionType ?? 'multiple_choice',
         explanation: flashcard.explanation ?? null,
         order: flashcard.order ?? 0
       })
@@ -1638,6 +1639,7 @@ export const flashcardsApi = {
         ...(updates.imageUrl !== undefined || updates.image_url !== undefined ? { image_url: updates.imageUrl ?? updates.image_url ?? null } : {}),
         ...(updates.options !== undefined ? { options: updates.options } : {}),
         ...(updates.correctAnswer !== undefined || updates.correct_answer !== undefined ? { correct_answer: updates.correctAnswer ?? updates.correct_answer ?? null } : {}),
+        ...(updates.questionType !== undefined || updates.question_type !== undefined ? { question_type: updates.questionType ?? updates.question_type ?? 'multiple_choice' } : {}),
         ...(updates.explanation !== undefined ? { explanation: updates.explanation } : {}),
         ...(updates.order !== undefined ? { order: updates.order } : {})
       })

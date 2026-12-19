@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2, Loader2, Lock, ShieldCheck, ShoppingBag } from 'lucide-react'
@@ -21,6 +21,7 @@ export default function Checkout() {
   const [coupon, setCoupon] = useState<{ code: string; discountPercent: number; subtotal: number; discount: number; total: number } | null>(null)
   const [couponBusy, setCouponBusy] = useState(false)
   const [couponError, setCouponError] = useState('')
+  const couponRequest = useRef(0)
 
   const reference = searchParams.get('reference') ?? searchParams.get('trxref')
 
@@ -57,16 +58,21 @@ export default function Checkout() {
   const displaySubtotal = coupon?.subtotal ?? total
 
   useEffect(() => {
+    couponRequest.current += 1
     setCoupon(null)
     setCouponError('')
+    setCouponBusy(false)
   }, [cart.join('|')])
 
   const applyCoupon = async () => {
     const code = couponCode.trim().toUpperCase()
     if (!code || !cart.length || couponBusy) return
+    const requestId = ++couponRequest.current
+    const requestedCart = [...new Set(cart)].sort().join('|')
     setCouponBusy(true)
     setCouponError('')
     const { data, error } = await supabase.functions.invoke('auth/checkout/coupon', { body: { code, courseIds: [...new Set(cart)] } })
+    if (requestId !== couponRequest.current || requestedCart !== [...new Set(cart)].sort().join('|')) return
     setCouponBusy(false)
     if (error || data?.error) {
       setCoupon(null)

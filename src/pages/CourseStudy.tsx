@@ -31,12 +31,14 @@ export default function CourseStudy() {
   const { t } = useTranslation()
   const { currentUser, enrollments, certificates } = useApp()
   const [fullCourse, setFullCourse] = useState<Course | null>(null)
+  const [courseLoading, setCourseLoading] = useState(true)
   const [courseLoadError, setCourseLoadError] = useState(false)
   const course = fullCourse ?? (enrollments.find((e) => e.courseId === courseId)?.course as unknown as Course | undefined) ?? null
 
   useEffect(() => {
     if (!courseId) return
     let cancelled = false
+    setCourseLoading(true)
     setFullCourse(null)
     setCourseLoadError(false)
     const token = getStoredToken()
@@ -75,6 +77,7 @@ export default function CourseStudy() {
         } as unknown as Course)
       })
       .catch(() => { if (!cancelled) setCourseLoadError(true) })
+      .finally(() => { if (!cancelled) setCourseLoading(false) })
     return () => { cancelled = true }
   }, [courseId])
 
@@ -93,11 +96,25 @@ export default function CourseStudy() {
   const objectives = course?.objectives ?? []
   const completedLessonIds = enrollment?.completedLessons ?? []
 
-  if (!course || !currentUser || !enrollment) {
+  if (courseLoading && !course) {
+    return <div className="space-y-4" role="status" aria-live="polite"><div className="h-8 w-56 animate-pulse rounded bg-line" /><div className="card h-48 animate-pulse" /><p className="text-sm text-muted">{t('common.loading', 'Loading your course…')}</p></div>
+  }
+
+  if (!currentUser || !enrollment) {
     return (
       <div className="space-y-6">
         <h1 className="font-display text-2xl font-bold text-ink">{t('study.notFound')}</h1>
         <Button onClick={() => nav('/my-learning')}>{t('study.backToMyLearning')}</Button>
+      </div>
+    )
+  }
+
+  if (!course) {
+    return (
+      <div className="card space-y-3 p-6" role="alert">
+        <h1 className="font-display text-xl font-bold text-ink">We couldn’t load this course.</h1>
+        <p className="text-sm text-muted">Please check your connection and try again.</p>
+        <div className="flex gap-3"><Button onClick={() => window.location.reload()}>{t('common.retry', 'Try again')}</Button><Button variant="outline" onClick={() => nav('/my-learning')}>{t('study.backToMyLearning')}</Button></div>
       </div>
     )
   }

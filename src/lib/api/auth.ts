@@ -162,7 +162,13 @@ export const publicApi = {
 
   getCourseFull(slug: string): Promise<{ course: AdminCourse }> {
     const params = new URLSearchParams({ slug })
-    return apiFetch<{ course: AdminCourse }>(`/api/auth/courses?${params.toString()}`)
+    // Local previews can read published course data from the live public API
+    // without routing any course mutations to production.
+    const publicApiBase = import.meta.env.VITE_PUBLIC_API_URL
+    return apiFetch<{ course: AdminCourse }>(
+      `/api/auth/courses?${params.toString()}`,
+      publicApiBase ? { baseUrl: publicApiBase } : {}
+    )
   },
 
   getSettings(): Promise<{

@@ -39,10 +39,15 @@ export default function CourseDetails() {
   const normalizedSlug = rawSlug.replace(/^\/|\/$/g, '')
   const [course, setCourse] = useState<Course | null>(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
+  const [loadAttempt, setLoadAttempt] = useState(0)
   const [tab, setTab] = useState('overview')
 
   useEffect(() => {
     ;(async () => {
+      setLoading(true)
+      setLoadError(false)
+      setCourse(null)
       if (!normalizedSlug) {
         setLoading(false)
         return
@@ -103,11 +108,13 @@ export default function CourseDetails() {
         }
       } catch (err) {
         console.error('Failed to fetch course details:', err)
+        setLoadError(true)
         setCourse(null)
+      } finally {
+        setLoading(false)
       }
-      setLoading(false)
     })()
-  }, [normalizedSlug])
+  }, [normalizedSlug, loadAttempt])
 
   if (loading) {
     return (
@@ -121,9 +128,13 @@ export default function CourseDetails() {
     return (
       <div className="container-page py-20 max-w-xl mx-auto">
         <MedicalEmptyState
-          title={t('course.notFound')}
-          message="The requested anatomical course or curriculum could not be found."
-          action={<Button onClick={() => nav('/courses')}>{t('course.browseAll')}</Button>}
+          title={loadError ? 'Unable to load course' : t('course.notFound')}
+          message={loadError
+            ? 'The course service could not be reached. Check your connection and try again.'
+            : 'The requested course could not be found. It may have been removed or is not published.'}
+          action={loadError
+            ? <Button onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Retry</Button>
+            : <Button onClick={() => nav('/courses')}>{t('course.browseAll')}</Button>}
         />
       </div>
     )

@@ -991,6 +991,7 @@ export type Database = {
           id: string
           image_url: string | null
           options: Json | null
+          question_type: string
           order: number | null
         }
         Insert: {
@@ -1005,6 +1006,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           options?: Json | null
+          question_type?: string
           order?: number | null
         }
         Update: {
@@ -1019,6 +1021,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           options?: Json | null
+          question_type?: string
           order?: number | null
         }
         Relationships: [

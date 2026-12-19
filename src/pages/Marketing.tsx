@@ -607,6 +607,19 @@ export function BlogPost() {
 type PublicJob = { id: string; title: string; department: string; location: string; type: string; description: string; requirements: string; salary: string | null; closing_date: string | null }
 
 const jobTypeLabel = (type: string) => ({ full_time: 'Full time', part_time: 'Part time', contract: 'Contract', remote: 'Remote' }[type] ?? type)
+const RESUME_MIME_TYPES: Record<string, string> = {
+  pdf: 'application/pdf',
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+}
+
+function getResumeContentType(file: File) {
+  const extension = file.name.split('.').pop()?.toLowerCase() ?? ''
+  const expectedType = RESUME_MIME_TYPES[extension]
+  if (!expectedType) return null
+  // Use the canonical type expected by Storage; some browsers report an empty or generic MIME type.
+  return expectedType
+}
 
 export function Careers() {
   const { toast } = useApp()
@@ -628,7 +641,8 @@ export function Careers() {
   const apply = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!selected || submitting) return
-    if (resume && (resume.size > 10 * 1024 * 1024 || !['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(resume.type))) {
+    const resumeContentType = resume ? getResumeContentType(resume) : null
+    if (resume && (resume.size > 10 * 1024 * 1024 || !resumeContentType)) {
       toast('Resume file not supported', 'Upload a PDF or Word document no larger than 10 MB.', 'error')
       return
     }
@@ -638,8 +652,13 @@ export function Careers() {
       if (resume) {
         const safeName = resume.name.replace(/[^a-zA-Z0-9._-]/g, '_')
         resumePath = `${crypto.randomUUID()}/${safeName}`
-        const { error } = await supabase.storage.from('job-resumes').upload(resumePath, resume, { contentType: resume.type, upsert: false })
-        if (error) throw error
+        const { error } = await supabase.storage.from('job-resumes').upload(resumePath, resume, { contentType: resumeContentType!, upsert: false })
+        if (error) {
+          if (/bucket.*not found|object.*not found/i.test(error.message)) {
+            throw new Error('Resume storage is not set up on the server yet. Please try again later or submit without a resume.')
+          }
+          throw new Error(`Resume upload failed: ${error.message}`)
+        }
       }
       await applicationsApi.create({
         job_id: selected.id,
@@ -755,7 +774,7 @@ export function Support() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {[[t('mktg.contactSupport'), <Mail key="m" className="h-5 w-5" />], [t('mktg.communityHelp'), <MessageSquare key="c" className="h-5 w-5" />], [t('mktg.knowledgeBase'), <HelpCircle key="k" className="h-5 w-5" />], [t('mktg.verifyCertificate'), <ShieldCheck key="v" className="h-5 w-5" />]].map(([label, icon], i) => (
               <Reveal key={label as string} delay={Math.min(i * 0.06, 0.18)}>
-                <button onClick={() => i === 0 ? nav('/contact') : toast(t('mktg.openingSupport'), label as string, 'info')} className="card flex w-full items-center gap-3 p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <button onClick={() => i === 0 ? nav('/contact') : i === 1 ? nav('/community') : i === 2 ? nav('/faqs') : nav('/verify-certificate')} className="card flex w-full items-center gap-3 p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                   <div className="rounded-card bg-brand-50 p-2.5 text-brand-700">{icon as React.ReactNode}</div>
                   <div>
                     <p className="font-semibold text-ink">{label}</p>

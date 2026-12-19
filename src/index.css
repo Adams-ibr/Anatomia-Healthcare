@@ -3,22 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --paper: 250 249 247;
-  --surface: 255 255 255;
-  --ink: 20 24 31;
-  --muted: 91 100 114;
-  --line: 230 228 223;
-  --brand-50: 238 243 251;
-  --brand-100: 217 228 245;
-  --brand-200: 180 201 234;
-  --brand-300: 138 173 217;
-  --brand-400: 79 127 190;
-  --brand-500: 27 78 155;
-  --brand-600: 22 65 127;
-  --brand-700: 18 53 100;
-  --brand-800: 14 41 78;
-  --brand-900: 10 30 56;
-  --success: 30 123 79;
+  --paper: 246 245 241;
+  --surface: 251 250 247;
+  --surface-raised: 239 240 235;
+  --ink: 23 36 44;
+  --muted: 104 118 123;
+  --line: 222 223 217;
+  --brand-50: 237 242 237;
+  --brand-100: 224 233 225;
+  --brand-200: 194 211 198;
+  --brand-300: 151 179 162;
+  --brand-400: 104 143 125;
+  --brand-500: 66 99 91;
+  --brand-600: 53 81 75;
+  --brand-700: 48 73 68;
+  --brand-800: 36 59 57;
+  --brand-900: 23 43 50;
+  --success: 45 115 82;
   --danger: 192 57 43;
   --warning: 183 121 31;
 }
@@ -36,10 +37,10 @@
     font-family: 'Source Serif 4', Georgia, serif;
   }
   ::selection {
-    background: rgba(27, 78, 155, 0.18);
+    background: rgba(82, 118, 108, 0.2);
   }
   :focus-visible {
-    outline: 2px solid #1B4E9B;
+    outline: 2px solid #52766c;
     outline-offset: 2px;
   }
 }
@@ -80,7 +81,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brand-500 text-white hover:bg-brand-600;
+    @apply btn bg-brand-900 text-white hover:bg-brand-700;
   }
   .btn-outline {
     @apply btn border border-line bg-surface text-ink hover:border-brand-300 hover:text-brand-700;
@@ -93,6 +94,214 @@
   }
   .section-title {
     @apply text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+  .portal-shell,
+  .public-layout,
+  .auth-shell {
+    color: rgb(var(--ink));
+  }
+  .portal-shell main {
+    min-height: calc(100vh - 64px);
+    background: rgb(var(--paper));
+  }
+  .public-layout main {
+    background-color: rgb(var(--paper));
+  }
+  .portal-shell main > :not(.fixed) {
+    max-width: 1480px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+  .portal-shell main > *,
+  .public-layout main > * {
+    --content-ink: rgb(var(--ink));
+  }
+  .portal-shell h1,
+  .portal-shell h2,
+  .portal-shell h3,
+  .portal-shell h4,
+  .public-layout:not(.public-home) main h1,
+  .public-layout:not(.public-home) main h2,
+  .public-layout:not(.public-home) main h3,
+  .public-layout:not(.public-home) main h4,
+  .auth-shell h1,
+  .auth-shell h2,
+  .auth-shell h3 {
+    color: rgb(var(--ink));
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  .portal-shell h1,
+  .public-layout:not(.public-home) main h1 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1.1;
+  }
+  .portal-shell h2,
+  .public-layout:not(.public-home) main h2 {
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    line-height: 1.2;
+  }
+  .portal-shell h3,
+  .public-layout:not(.public-home) main h3 {
+    line-height: 1.25;
+  }
+  .portal-shell .card,
+  .public-layout main .card,
+  .auth-shell .card {
+    border-color: rgb(var(--line));
+    background-color: rgb(var(--surface));
+    box-shadow: 0 1px 2px rgba(23, 36, 44, .035), 0 1px 3px rgba(23, 36, 44, .045);
+  }
+  .portal-shell table,
+  .public-layout main table {
+    border-color: rgb(var(--line));
+    background-color: rgb(var(--surface));
+  }
+  .portal-shell table thead,
+  .public-layout main table thead {
+    background-color: rgb(var(--paper));
+  }
+  .portal-shell table th,
+  .public-layout main table th {
+    color: rgb(var(--muted));
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .portal-shell table td,
+  .portal-shell table th,
+  .public-layout main table td,
+  .public-layout main table th {
+    border-color: rgb(var(--line));
+  }
+  .portal-shell table tbody tr:hover,
+  .public-layout main table tbody tr:hover {
+    background-color: rgb(var(--paper));
+  }
+  .portal-shell button:not(.rounded-full),
+  .public-layout main button:not(.rounded-full),
+  .auth-shell button:not(.rounded-full) {
+    border-radius: 3px;
+  }
+  .portal-shell a,
+  .public-layout main a,
+  .auth-shell a {
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+  .portal-shell a:hover,
+  .public-layout main a:hover {
+    text-decoration-color: rgb(var(--brand-400));
+  }
+  .portal-shell aside {
+    border-color: rgb(var(--line));
+    background: rgb(var(--surface));
+  }
+  .portal-shell header {
+    border-color: rgb(var(--line));
+    background-color: rgba(251, 250, 247, .94);
+    backdrop-filter: blur(14px);
+  }
+  .portal-shell main .border-b,
+  .public-layout main .border-b {
+    border-color: rgb(var(--line));
+  }
+  .public-layout main > section:first-child:not(.home-hero) {
+    border-bottom: 1px solid rgb(var(--line));
+    background: #eeefea;
+  }
+  .auth-shell > div:first-child {
+    background-image: radial-gradient(ellipse at 75% 22%, rgba(151, 179, 162, .22), transparent 35%);
+  }
+  .auth-shell > div:last-child > div:last-child {
+    border: 1px solid rgb(var(--line));
+    background-color: rgb(var(--surface));
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .portal-shell input:not([type="checkbox"]):not([type="radio"]),
+  .portal-shell select,
+  .portal-shell textarea,
+  .public-layout input:not([type="checkbox"]):not([type="radio"]),
+  .public-layout select,
+  .public-layout textarea,
+  .auth-shell input:not([type="checkbox"]):not([type="radio"]),
+  .auth-shell select,
+  .auth-shell textarea {
+    border-radius: 3px;
+    border-color: rgb(var(--line));
+    background-color: rgb(var(--surface));
+  }
+  .portal-shell input:focus,
+  .portal-shell select:focus,
+  .portal-shell textarea:focus,
+  .public-layout input:focus,
+  .public-layout select:focus,
+  .public-layout textarea:focus,
+  .auth-shell input:focus,
+  .auth-shell select:focus,
+  .auth-shell textarea:focus {
+    border-color: rgb(var(--brand-400));
+    outline-color: rgb(var(--brand-400));
+  }
+  .portal-shell .bg-white,
+  .public-layout .bg-white,
+  .auth-shell .bg-white {
+    background-color: rgb(var(--surface));
+  }
+  .portal-shell .bg-gray-50,
+  .public-layout .bg-gray-50,
+  .auth-shell .bg-gray-50,
+  .portal-shell .bg-gray-100,
+  .public-layout .bg-gray-100,
+  .auth-shell .bg-gray-100 {
+    background-color: rgb(var(--paper));
+  }
+  .portal-shell .bg-gray-200,
+  .public-layout .bg-gray-200,
+  .auth-shell .bg-gray-200 {
+    background-color: rgb(var(--line));
+  }
+  .portal-shell .text-gray-500,
+  .portal-shell .text-gray-600,
+  .portal-shell .text-gray-700,
+  .public-layout .text-gray-500,
+  .public-layout .text-gray-600,
+  .public-layout .text-gray-700,
+  .auth-shell .text-gray-500,
+  .auth-shell .text-gray-600,
+  .auth-shell .text-gray-700 {
+    color: rgb(var(--muted));
+  }
+  .portal-shell .text-gray-800,
+  .portal-shell .text-gray-900,
+  .public-layout .text-gray-800,
+  .public-layout .text-gray-900,
+  .auth-shell .text-gray-800,
+  .auth-shell .text-gray-900 {
+    color: rgb(var(--ink));
+  }
+  .portal-shell .border-gray-100,
+  .portal-shell .border-gray-200,
+  .portal-shell .border-gray-300,
+  .public-layout .border-gray-100,
+  .public-layout .border-gray-200,
+  .public-layout .border-gray-300,
+  .auth-shell .border-gray-100,
+  .auth-shell .border-gray-200,
+  .auth-shell .border-gray-300 {
+    border-color: rgb(var(--line));
+  }
+  .portal-shell .rounded-lg,
+  .public-layout .rounded-lg,
+  .auth-shell .rounded-lg,
+  .portal-shell .rounded-xl,
+  .public-layout .rounded-xl,
+  .auth-shell .rounded-xl,
+  .portal-shell .rounded-2xl,
+  .public-layout .rounded-2xl,
+  .auth-shell .rounded-2xl {
+    border-radius: 4px;
   }
   .prose-plain p {
     @apply mb-3 leading-relaxed text-muted;

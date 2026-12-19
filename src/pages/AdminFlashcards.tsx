@@ -20,6 +20,13 @@ const CARD_TYPES = [
 ] as const
 
 type CardType = typeof CARD_TYPES[number]['id']
+type QuestionFormat = 'multiple_choice' | 'true_false' | 'fill_blank' | 'short_answer'
+const QUESTION_FORMATS: { id: QuestionFormat; label: string }[] = [
+  { id: 'multiple_choice', label: 'Multiple choice' },
+  { id: 'true_false', label: 'True or false' },
+  { id: 'fill_blank', label: 'Fill in the blank' },
+  { id: 'short_answer', label: 'Short answer' }
+]
 
 interface Flashcard {
   id: string
@@ -28,6 +35,7 @@ interface Flashcard {
   front: string
   back: string
   options?: string[]
+  questionFormat?: QuestionFormat
   correctAnswer?: string
   explanation?: string
   imageUrl?: string
@@ -104,6 +112,7 @@ export default function AdminFlashcards() {
         id: c.id,
         deckId: c.deck_id,
         type: (c.card_type as CardType) || 'learning',
+        questionFormat: (c.question_type as QuestionFormat) || 'multiple_choice',
         front: c.front,
         back: c.back,
         options: Array.isArray(c.options) ? c.options : [],
@@ -655,6 +664,7 @@ function CardFormModal({ deckId, card, onClose, onSuccess }: { deckId: string; c
     front: card?.front || '',
     back: card?.back || '',
     imageUrl: card?.imageUrl || '',
+    questionFormat: card?.questionFormat || 'multiple_choice' as QuestionFormat,
     options: card?.options?.length ? card.options : ['', '', '', ''],
     correctAnswer: card?.correctAnswer || '',
     explanation: card?.explanation || ''
@@ -665,25 +675,33 @@ function CardFormModal({ deckId, card, onClose, onSuccess }: { deckId: string; c
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (formData.type === 'question') {
-      const options = formData.options.map((option) => option.trim()).filter(Boolean)
-      if (options.length < 2) {
-        toast('Add answer choices', 'Question flashcards need at least two non-empty answer choices.', 'error')
-        return
-      }
-      if (!options.includes(formData.correctAnswer.trim())) {
-        toast('Choose the correct answer', 'Select one of the answer choices as the correct answer.', 'error')
+      if (formData.questionFormat === 'multiple_choice') {
+        const options = formData.options.map((option) => option.trim()).filter(Boolean)
+        if (options.length < 2) {
+          toast('Add answer choices', 'Multiple choice questions need at least two non-empty answer choices.', 'error')
+          return
+        }
+        if (!options.includes(formData.correctAnswer.trim())) {
+          toast('Choose the correct answer', 'Select one of the answer choices as the correct answer.', 'error')
+          return
+        }
+      } else if (!formData.correctAnswer.trim()) {
+        toast('Add the answer', 'Enter the correct answer for this question.', 'error')
         return
       }
     }
     setSaving(true)
     try {
-      const questionOptions = formData.options.map((option) => option.trim()).filter(Boolean)
+      const questionOptions = formData.type !== 'question' ? null : formData.questionFormat === 'multiple_choice'
+        ? formData.options.map((option) => option.trim()).filter(Boolean)
+        : formData.questionFormat === 'true_false' ? ['True', 'False'] : null
       const payload = {
         deck_id: deckId,
         type: formData.type,
         front: formData.front.trim(),
-        back: formData.type === 'question' ? (formData.explanation.trim() || formData.correctAnswer.trim()) : formData.back.trim(),
-        options: formData.type === 'question' ? questionOptions : null,
+        back: formData.type === 'question' ? formData.correctAnswer.trim() : formData.back.trim(),
+        options: questionOptions,
+        questionType: formData.type === 'question' ? formData.questionFormat : null,
         correctAnswer: formData.type === 'question' ? formData.correctAnswer.trim() : null,
         explanation: formData.type === 'question' ? formData.explanation.trim() : null,
         image_url: imageFile ? await uploadAdminImage(imageFile, 'flashcards') : (formData.imageUrl.trim() || null),
@@ -737,10 +755,18 @@ function CardFormModal({ deckId, card, onClose, onSuccess }: { deckId: string; c
         </div>
 
         {formData.type === 'question' ? <>
-          <fieldset className="space-y-2"><legend className="label-base">Answer choices — select the correct answer</legend>
+          <div>
+            <label className="label-base" htmlFor="flashcard-question-format">Question format</label>
+            <select id="flashcard-question-format" className="input-base mt-1" value={formData.questionFormat} onChange={(event) => setFormData((current) => ({ ...current, questionFormat: event.target.value as QuestionFormat, correctAnswer: event.target.value === 'true_false' ? '' : current.correctAnswer }))}>
+              {QUESTION_FORMATS.map((format) => <option key={format.id} value={format.id}>{format.label}</option>)}
+            </select>
+          </div>
+          {formData.questionFormat === 'multiple_choice' ? <fieldset className="space-y-2"><legend className="label-base">Answer choices — select the correct answer</legend>
             {formData.options.map((option, index) => <div key={index} className="flex items-center gap-2"><input type="radio" name="flashcard-correct-answer" aria-label={`Mark choice ${index + 1} as correct`} checked={Boolean(option.trim()) && formData.correctAnswer === option.trim()} onChange={() => setFormData((current) => ({ ...current, correctAnswer: current.options[index].trim() }))} /><input className="input-base" value={option} onChange={(event) => setFormData((current) => { const options = [...current.options]; options[index] = event.target.value; return { ...current, options, ...(current.correctAnswer === current.options[index].trim() ? { correctAnswer: event.target.value.trim() } : {}) } })} placeholder={`Choice ${index + 1}`} required={index < 2} /></div>)}
             <Button type="button" variant="outline" onClick={() => setFormData((current) => ({ ...current, options: [...current.options, ''] }))}>Add choice</Button>
-          </fieldset>
+          </fieldset> : null}
+          {formData.questionFormat === 'true_false' ? <fieldset className="space-y-2"><legend className="label-base">Choose the correct answer</legend>{['True', 'False'].map((answer) => <label key={answer} className="flex items-center gap-2 rounded-control border border-line p-3"><input type="radio" name="flashcard-true-false" value={answer} checked={formData.correctAnswer === answer} onChange={() => setFormData((current) => ({ ...current, correctAnswer: answer }))} />{answer}</label>)}</fieldset> : null}
+          {formData.questionFormat === 'fill_blank' || formData.questionFormat === 'short_answer' ? <div><label className="label-base">{formData.questionFormat === 'fill_blank' ? 'Expected answer' : 'Model answer'}</label><input className="input-base mt-1" value={formData.correctAnswer} onChange={(event) => setFormData((current) => ({ ...current, correctAnswer: event.target.value }))} placeholder={formData.questionFormat === 'fill_blank' ? 'Enter the missing word or phrase' : 'Enter an expected answer'} required /></div> : null}
           <div><label className="label-base">Explanation (optional)</label><textarea value={formData.explanation} onChange={(e) => setFormData({ ...formData, explanation: e.target.value })} className="input-base" rows={3} placeholder="Explain why the answer is correct..." /></div>
         </> : <div>
           <label className="label-base">{formData.type === 'funfact' ? 'Fun fact' : formData.type === 'tip' ? 'Tip details' : 'Explanation'}</label>
@@ -800,7 +826,7 @@ function CardViewModal({ card, onClose }: { card: Flashcard; onClose: () => void
           <p className="text-ink whitespace-pre-wrap">
             {flipped ? card.back : card.front}
           </p>
-          {card.type === 'question' && !flipped && card.options?.length ? <ul className="mt-4 space-y-2">{card.options.map((option, index) => <li key={index} className={cn('rounded-control border px-3 py-2 text-sm', option === card.correctAnswer ? 'border-success/40 bg-success/5 text-success' : 'border-line text-ink')}>{option}{option === card.correctAnswer ? ' · Correct answer' : ''}</li>)}</ul> : null}
+          {card.type === 'question' && !flipped && card.options?.length ? <ul className="mt-4 space-y-2">{card.options.map((option, index) => <li key={index} className="rounded-control border border-line px-3 py-2 text-sm text-ink">{option}</li>)}</ul> : null}
           {card.type === 'question' && flipped && card.explanation ? <p className="mt-3 text-sm text-muted">{card.explanation}</p> : null}
           {card.imageUrl && (
             <img src={card.imageUrl} alt="Flashcard" className="mt-4 rounded-card max-h-48 w-full object-cover" />

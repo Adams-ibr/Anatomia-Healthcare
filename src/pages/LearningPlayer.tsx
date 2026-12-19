@@ -137,6 +137,8 @@ export default function LearningPlayer() {
   const { currentUser, enrollments, completeLesson, setCurrentLesson, toast } = useApp()
   const [savingProgress, setSavingProgress] = useState(false)
   const [fullCourse, setFullCourse] = useState<Course | null>(null)
+  const [courseLoading, setCourseLoading] = useState(true)
+  const [courseLoadError, setCourseLoadError] = useState(false)
   const course = fullCourse ?? (enrollments.find((e) => e.courseId === courseId)?.course as unknown as Course | undefined) ?? undefined
   const [notesOpen, setNotesOpen] = useState(false)
   const [notes, setNotes] = useState('')
@@ -148,6 +150,9 @@ export default function LearningPlayer() {
   useEffect(() => {
     if (!courseId) return
     let cancelled = false
+    setCourseLoading(true)
+    setCourseLoadError(false)
+    setFullCourse(null)
     const token = getStoredToken()
     studentApi.getCourseFull(token, courseId)
       .then(({ course: full }) => {
@@ -182,7 +187,8 @@ export default function LearningPlayer() {
           faqs: full.faqs ?? []
         } as unknown as Course)
       })
-      .catch(() => { /* fall back to mock/enrollment summary */ })
+      .catch(() => { if (!cancelled) setCourseLoadError(true) })
+      .finally(() => { if (!cancelled) setCourseLoading(false) })
     return () => { cancelled = true }
   }, [courseId])
 
@@ -215,6 +221,12 @@ export default function LearningPlayer() {
   }, [completedFlash])
 
   if (!course || !lesson) {
+    if (courseLoading && !course) {
+      return <div className="container-page space-y-4 py-12" role="status" aria-live="polite"><div className="h-8 w-56 animate-pulse rounded bg-line" /><div className="aspect-video animate-pulse rounded-card bg-line" /><p className="text-sm text-muted">{t('common.loading', 'Loading your lesson…')}</p></div>
+    }
+    if (courseLoadError && !course) {
+      return <div className="container-page py-16 text-center" role="alert"><h1 className="font-display text-2xl font-bold text-ink">{t('common.loadFailed', 'We couldn’t load this lesson.')}</h1><p className="mt-2 text-sm text-muted">Please check your connection and try again.</p><Button className="mt-4" onClick={() => window.location.reload()}>{t('common.retry', 'Try again')}</Button><Button variant="outline" className="ml-2 mt-4" onClick={() => nav('/my-learning')}>{t('player.backToMyLearning')}</Button></div>
+    }
     return (
       <div className="container-page py-20 text-center">
         <h1 className="font-display text-2xl font-bold text-ink">{t('player.lessonNotFound')}</h1>

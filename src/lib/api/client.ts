@@ -14,14 +14,15 @@ interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
   token?: string | null
+  baseUrl?: string
 }
 
 export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = 'GET', body, token } = options
+  const { method = 'GET', body, token, baseUrl = API_BASE_URL } = options
 
   let res: Response
   try {
-    res = await fetch(`${API_BASE_URL}${path}`, {
+    res = await fetch(`${baseUrl.replace(/\/+$/, '')}${path}`, {
       method,
       // The API authenticates with the explicit Bearer token below. Avoid
       // forwarding unrelated site cookies, which can exceed edge header limits.

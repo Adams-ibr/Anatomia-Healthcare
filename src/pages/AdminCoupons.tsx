@@ -7,6 +7,13 @@ import { supabase } from '../lib/supabase'
 type Course = { id: string; title: string }
 type Coupon = { id: string; code: string; discount_percent: number; is_active: boolean; starts_at: string | null; ends_at: string | null; coupon_courses: { course_id: string }[] }
 
+function isMissingCouponSchema(error: { code?: string; message?: string } | null) {
+  return Boolean(error && (
+    error.code === '42P01' || error.code === 'PGRST205' ||
+    /relation .*coupons.* does not exist|table .*coupons.* not found|could not find the table .*coupons/i.test(error.message ?? '')
+  ))
+}
+
 export default function AdminCoupons() {
   const { toast } = useApp()
   const [courses, setCourses] = useState<Course[]>([])
@@ -18,16 +25,27 @@ export default function AdminCoupons() {
   const [endsAt, setEndsAt] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   const load = async () => {
     setLoading(true)
+    setLoadError(null)
     const [courseResult, couponResult] = await Promise.all([
       supabase.from('courses').select('id,title').order('title'),
       supabase.from('coupons').select('id,code,discount_percent,is_active,starts_at,ends_at,coupon_courses(course_id)').order('created_at', { ascending: false })
     ])
-    if (courseResult.error || couponResult.error) toast('Could not load coupons', courseResult.error?.message ?? couponResult.error?.message, 'error')
+    if (couponResult.error) {
+      const missingSchema = isMissingCouponSchema(couponResult.error)
+      setLoadError(missingSchema
+        ? 'The coupon tables are missing from the connected Supabase database. Apply the coupon migration (supabase/migrations/20261026000000_course_coupons.sql) with `supabase db push --linked`, then reload this page.'
+        : `Could not load coupons: ${couponResult.error.message}`)
+      toast(missingSchema ? 'Coupon database setup required' : 'Could not load coupons', couponResult.error.message, 'error')
+    } else if (courseResult.error) {
+      setLoadError(`Could not load courses: ${courseResult.error.message}`)
+      toast('Could not load courses', courseResult.error.message, 'error')
+    }
     setCourses((courseResult.data ?? []) as Course[])
-    setCoupons((couponResult.data ?? []) as Coupon[])
+    setCoupons((couponResult.error ? [] : couponResult.data ?? []) as Coupon[])
     setLoading(false)
   }
 
@@ -83,6 +101,7 @@ export default function AdminCoupons() {
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><h1 className="font-display text-3xl font-bold text-ink">Course coupons</h1><p className="mt-2 text-muted">Create discount codes that work only for the courses you select.</p></div>
     </div>
+    {loadError && <div role="alert" className="mt-6 rounded-card border border-danger/30 bg-danger/5 p-4 text-sm text-danger">{loadError}</div>}
     <form onSubmit={save} className="card mt-6 space-y-5 p-6">
       <h2 className="flex items-center gap-2 font-semibold text-ink"><Plus className="h-4 w-4" /> Create coupon</h2>
       <div className="grid gap-4 md:grid-cols-2">

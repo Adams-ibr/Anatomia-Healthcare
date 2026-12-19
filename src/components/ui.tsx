@@ -20,7 +20,7 @@ export function Input({ className, label, error, ...props }: InputHTMLAttributes
   )
 }
 
-const AVATAR_COLORS = ['bg-brand-500', 'bg-[#1E7B4F]', 'bg-[#B7791F]', 'bg-[#16417F]', 'bg-[#5B6472]', 'bg-[#8AADD9]']
+const AVATAR_COLORS = ['bg-brand-700', 'bg-[#52766C]', 'bg-[#9A7654]', 'bg-[#35514B]', 'bg-[#68767B]', 'bg-[#97B3A2]']
 
 export function Avatar({ name, src, size = 'md', className }: { name?: string; src?: string; size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'; className?: string }) {
   const safeName = name || ''
@@ -71,14 +71,14 @@ export function ProgressBar({ value, className, barClassName }: { value: number;
 
 export function StatCard({ label, value, sub, icon }: { label: string; value: ReactNode; sub?: string; icon?: ReactNode }) {
   return (
-    <div className="card p-5">
+    <div className="card p-5 sm:p-6">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-muted">{label}</p>
-          <p className="mt-1 text-2xl font-semibold text-ink">{value}</p>
-          {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
+          <p className="mt-3 font-display text-3xl font-medium tracking-tight text-ink">{value}</p>
+          {sub && <p className="mt-1.5 text-xs text-muted">{sub}</p>}
         </div>
-        {icon && <div className="rounded-card bg-brand-50 p-2.5 text-brand-700">{icon}</div>}
+        {icon && <div className="rounded-card bg-brand-50 p-3 text-brand-700">{icon}</div>}
       </div>
     </div>
   )
